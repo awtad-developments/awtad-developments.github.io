@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أوتاد للتطوير العقاري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادي، واثق، عقاري راقي — زي موقع زيدان بالظبط بس بهوية أوتاد.
+   IDEA: نفس رحلة موقع زيدان: هيرو بصورة الواجهة واسم الشركة ضخم، أرقام، عن الشركة، المشروعات، الوحدات، تواصل.
+   PICTURE: واجهة A207 الحقيقية ملء الشاشة، وكروت مشاريع بصور حقيقية من الموقع.
+   COLOUR and TYPE: كحلي أوتاد #072D6C مسيطر، ثلجي #E7F2F8 و سماوي #ABCEE0، أبيض للمحتوى؛ Alexandria + Montserrat للأرقام.
+   LAYOUT: هيدر كحلي ثابت، أقسام بيضاء بحد 1240px، فوتر كحلي غامق، زرار اتصال وواتساب عائمين. */
+:root{--navy:#072D6C;--deep:#0C263B;--ice:#E7F2F8;--sky:#ABCEE0;--line:#24467D;--ink:#0B1B33;--mute:#5A6B82;--bg:#fff;--soft:#F3F7FA;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Alexandria,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.num{font-family:Montserrat,Alexandria,sans-serif;font-feature-settings:"lnum";direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(56px,7vw,104px)}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,40px);font-weight:800;color:var(--navy)}
+.kicker{display:inline-block;font-size:14px;color:var(--navy);background:var(--ice);border-radius:99px;padding:4px 14px;margin-bottom:14px}
+.lead{color:var(--mute);font-size:17px;max-width:60ch;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:12px;font:600 16px Alexandria,sans-serif;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-navy{background:var(--navy);color:var(--ice)}.btn-navy:hover{background:#0a3a8a}
+.btn-ice{background:var(--ice);color:var(--navy)}
+.btn-line{background:transparent;color:var(--ice);box-shadow:inset 0 0 0 1px rgba(231,242,248,.5)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.hd .logo img{height:40px;width:auto}
+nav.main{display:flex;gap:4px}
+nav.main a{color:var(--ice);font-size:15px;padding:8px 14px;border-radius:10px;opacity:.85}
+nav.main a:hover{opacity:1;background:rgba(171,206,224,.12)}
+.hd-end{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--sky);color:var(--ice);font:700 14px Montserrat,sans-serif}
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;color:var(--ice);cursor:pointer;border-radius:10px}
+@media(max-width:1100px){nav.main{position:absolute;inset:72px 0 auto 0;flex-direction:column;background:var(--navy);padding:8px max(4vw,16px) 18px;border-bottom:1px solid var(--line);display:none}nav.main.open{display:flex}nav.main a{padding:12px}.burger{display:grid;place-items:center}}
+@media(max-width:420px){.pill .t{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,780px);display:grid;align-items:end;color:var(--ice);overflow:hidden;background:var(--navy)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,45,108,.25) 0%,rgba(7,45,108,.35) 40%,rgba(7,45,108,.92) 82%,var(--navy) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,6vw,72px)}
+.giant{font-size:clamp(64px,15vw,210px);font-weight:800;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(231,242,248,.75);letter-spacing:-.01em;margin:0 0 18px;user-select:none}
+.hero h1{font-size:clamp(30px,4.4vw,52px);font-weight:800;color:#fff}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:var(--sky);margin:10px 0 26px;max-width:46ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.tag{font-family:Alexandria;color:var(--sky);font-size:15px;margin-top:26px;opacity:.9}
+
+/* stats */
+.stats{background:var(--navy);color:var(--ice);padding-bottom:clamp(40px,5vw,64px)}
+.stats .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.stat{padding:28px 22px 6px;border-inline-start:1px solid var(--line)}
+.stat:first-child{border-inline-start:0;padding-inline-start:0}
+.stat b{display:block;font:800 clamp(30px,3.4vw,46px)/1.1 Montserrat,Alexandria,sans-serif;color:#fff}
+.stat b small{font-size:.5em;font-weight:700;color:var(--sky);margin-inline-start:4px}
+.stat span{display:block;color:var(--sky);font-size:15px;margin-top:8px}
+@media(max-width:760px){.stats .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-inline-start:0;padding-inline-start:0}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about p{color:var(--mute);font-size:17px;margin:16px 0 0}
+.values{position:relative;display:flex;flex-direction:column;gap:14px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.row{display:flex;gap:14px;width:max-content;animation:slide 28s linear infinite}
+.row.r2{animation-direction:reverse;animation-duration:34s}
+@keyframes slide{to{transform:translateX(50%)}}
+.v{flex:none;font-size:clamp(20px,2.2vw,28px);font-weight:700;color:var(--navy);border:1.5px solid #D5E3EE;border-radius:99px;padding:14px 30px;background:#fff}
+.v.f{background:var(--navy);color:var(--ice);border-color:var(--navy)}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+/* projects */
+.sec-hd{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pcard{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--navy);color:#fff;isolation:isolate}
+.pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pcard:hover img{transform:scale(1.05)}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(7,45,108,.92));z-index:0}
+.pcard .in{position:absolute;inset:auto 0 0 0;padding:22px;z-index:1}
+.pcard h3{font-size:22px;font-weight:700}
+.pcard .meta{color:var(--sky);font-size:14px;margin-top:4px}
+.badge{position:absolute;top:16px;inset-inline-start:16px;z-index:1;background:var(--ice);color:var(--navy);font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px}
+@media(max-width:900px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.projects{grid-template-columns:1fr}.pcard{aspect-ratio:4/3.6}}
+
+/* vmo */
+.vmo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vcard{background:var(--soft);border-radius:22px;padding:28px}
+.vcard h3{font-size:22px;color:var(--navy);margin-bottom:10px}.vcard p{margin:0;color:var(--mute)}
+.vcard:nth-child(2){background:var(--navy)}.vcard:nth-child(2) h3{color:#fff}.vcard:nth-child(2) p{color:var(--sky)}
+@media(max-width:860px){.vmo{grid-template-columns:1fr}}
+.kd{background:rgba(171,206,224,.15);color:var(--sky)}
+/* advantages */
+.adv{background:var(--navy);position:relative;overflow:hidden}
+.adv::after{content:"";position:absolute;inset:auto 0 0 auto;width:min(46vw,560px);height:240px;background:var(--line);clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.45}
+.advg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:40px;position:relative;z-index:1}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;color:var(--ice);background:rgba(231,242,248,.06);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23072D6C' stroke-width='3'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E") center/14px no-repeat}
+@media(max-width:860px){.advg{grid-template-columns:1fr}}@media(max-width:560px){.checks{grid-template-columns:1fr}}
+/* chairman */
+.chair{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.cph{border-radius:24px;overflow:hidden;background:var(--navy);aspect-ratio:9/10;position:relative}
+.cph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.cph::after{content:"";position:absolute;inset:auto 0 0 auto;width:45%;height:22%;background:var(--navy);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.creds{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.creds li{padding:14px 18px;border-inline-start:3px solid var(--navy);background:var(--soft);border-radius:0 12px 12px 0;font-size:16px}
+@media(max-width:760px){.chair{grid-template-columns:1fr}.cph{max-width:420px}}
+/* project tabs */
+.ptabs{display:flex;gap:8px;margin:-14px 0 24px;flex-wrap:wrap}
+.ptabs button{font:500 15px Alexandria;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid #D5E3EE;background:#fff;color:var(--ink);cursor:pointer}
+.ptabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:var(--ice)}
+.projects[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.projects[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.projects[data-n="4"]{grid-template-columns:1fr}}
+.pcard.noimg{background:var(--navy)}.pcard.noimg::after{display:none}
+.pcard .tri{position:absolute;inset:auto 0 0 auto;width:70%;height:45%;fill:var(--line)}
+/* a1 mall */
+.a1{background:var(--deep);color:var(--ice)}
+.a1hero{position:relative;border-radius:26px;overflow:hidden;min-height:440px;display:grid;align-items:end}
+.a1hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a1hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,38,59,.1),rgba(12,38,59,.85) 70%)}
+.a1cap{position:relative;z-index:1;padding:clamp(22px,4vw,44px);max-width:520px}
+.a1cap h2{color:#fff;font-family:Montserrat,Alexandria;font-size:clamp(36px,5vw,60px)}.a1cap p{color:var(--sky);margin:8px 0 20px}
+.a1grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+.a1h{font-size:20px;color:#fff;margin-bottom:16px}
+.mins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mins div{border:1px solid #1f3a55;border-radius:16px;padding:16px 18px}
+.mins b{font:800 38px/1 Montserrat;color:var(--sky);display:block}.mins span{font-size:14px}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.feat li{border-bottom:1px solid #1f3a55;padding-bottom:12px;color:var(--sky);font-size:15px}.feat b{display:block;color:#fff;font-size:17px}
+.utypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.utypes figure{margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10}
+.utypes img{width:100%;height:100%;object-fit:cover}
+.utypes figcaption{position:absolute;bottom:12px;inset-inline-start:12px;background:var(--navy);color:var(--ice);border-radius:10px;padding:6px 14px;font-size:15px}
+@media(max-width:820px){.a1grid,.utypes{grid-template-columns:1fr}.a1hero::after{background:linear-gradient(180deg,rgba(12,38,59,.1),rgba(12,38,59,.9) 65%)}}
+/* specs */
+.specg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.spec{border:1px solid #E1EAF2;border-radius:20px;padding:24px 18px;display:grid;justify-items:center;gap:12px;text-align:center;font-weight:500;transition:background .3s,color .3s}
+.spec svg{width:44px;height:44px;color:var(--navy)}
+.spec:hover{background:var(--navy);color:var(--ice)}.spec:hover svg{color:var(--sky)}
+@media(max-width:760px){.specg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* progress */
+.progress{background:var(--soft)}
+.track{display:grid;gap:18px}
+.trow{background:#fff;border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:minmax(150px,.5fr) minmax(0,2fr);gap:20px;align-items:center;box-shadow:0 1px 0 #E3ECF3}
+.trow h3{font-size:19px;color:var(--navy)}.trow .meta{font-size:14px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.step{font-size:13px;color:var(--mute);text-align:center}
+.step i{display:block;height:8px;border-radius:99px;background:#DCE7F0;margin-bottom:8px}
+.step.done i{background:var(--navy)}.step.now i{background:linear-gradient(90deg,#DCE7F0 0 40%,var(--navy) 40%)}
+.step.now{color:var(--navy);font-weight:700}
+.trow .note{grid-column:2;font-size:14px;color:var(--ink);margin-top:-6px}
+@media(max-width:700px){.trow{grid-template-columns:1fr}.trow .note{grid-column:1}.step{font-size:11px}}
+
+/* units */
+.units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ucard{border:1px solid #E1EAF2;border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
+.ucard:hover{box-shadow:0 18px 40px -18px rgba(7,45,108,.35);transform:translateY(-3px)}
+.ucard .ph{aspect-ratio:16/11;background:var(--navy);position:relative}
+.ucard .ph{overflow:hidden}.ucard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ucard .ph.plan{background:#fff;border-bottom:1px solid #E1EAF2}.ucard .ph.plan img{object-fit:contain;padding:12px}
+.ucard .plot{position:absolute;top:14px;inset-inline-end:14px;background:var(--navy);color:var(--ice);font:800 18px Montserrat;padding:6px 14px;border-radius:10px}
+.ucard .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.ucard h3{font-size:18px;color:var(--navy)}.ucard .loc{font-size:14px;color:var(--mute)}
+.specs{display:grid;grid-template-columns:.8fr 1.2fr;border-block:1px solid #E1EAF2}
+.specs div{padding:12px 0}.specs div+div{border-inline-start:1px solid #E1EAF2;padding-inline-start:16px}
+.specs small{display:block;font-size:13px;color:var(--mute)}.specs b{font-size:16px;color:var(--ink);line-height:1.4;display:block}
+.ucard .acts{display:flex;gap:10px;margin-top:auto}.ucard .acts .btn{flex:1;padding:0 12px;font-size:15px}
+.ok{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#0E7a4a;font-weight:600}.ok::before{content:"";width:8px;height:8px;border-radius:50%;background:#16a34a}
+@media(max-width:1100px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.units{grid-template-columns:1fr}}
+
+/* offer */
+.offer{background:var(--navy);color:var(--ice);border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;position:relative;overflow:hidden}
+.offer::before{content:"";position:absolute;inset:auto -60px -120px auto;width:420px;height:260px;background:var(--line);clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.6}
+.offer h2{color:#fff}.offer p{color:var(--sky);margin:12px 0 22px}
+.offer .figs{display:grid;gap:14px;position:relative}
+.offer .fig2{background:rgba(231,242,248,.07);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.offer .fig2 small{color:var(--sky);font-size:14px}.offer .fig2 b{display:block;font:800 clamp(32px,4vw,48px)/1.1 Montserrat;color:#fff}
+.offer .fig2 b em{font:700 .45em Alexandria;color:var(--sky);font-style:normal;margin-inline-start:6px}
+@media(max-width:820px){.offer{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;background:#fff;border:1px solid #E1EAF2;border-radius:26px;padding:clamp(18px,3vw,28px)}
+form{display:grid;gap:14px;padding:8px}
+form h3{font-size:22px;color:var(--navy)}form .sub{color:var(--mute);font-size:15px;margin:-6px 0 4px}
+label{font-size:14px;font-weight:500;display:grid;gap:6px}
+input,select{font:16px Alexandria,sans-serif;height:50px;border:1px solid #D5E3EE;border-radius:12px;padding:0 14px;background:var(--soft);color:var(--ink);width:100%}
+input:focus,select:focus{outline:2px solid var(--navy);background:#fff}
+.err{color:#b42318;font-size:13px;min-height:1em}
+.mapbox{border-radius:20px;overflow:hidden;background:#1D3365;position:relative;min-height:360px}
+.mapbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:37% 50%}
+.mapbox .cap{position:absolute;inset:auto 14px 14px 14px;background:var(--navy);color:var(--ice);border-radius:14px;padding:12px 16px;font-size:14px}
+.done{display:none;background:var(--soft);border-radius:16px;padding:20px;text-align:center}
+.done.show{display:block}
+.note-s{font-size:13px;color:var(--mute);margin-top:4px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}.mapbox{min-height:300px}}
+
+/* footer */
+footer{background:var(--deep);color:var(--ice);padding:56px 0 28px;margin-top:clamp(56px,7vw,104px)}
+.ft{display:grid;grid-template-columns:1.1fr 1fr 1.2fr .8fr;gap:32px}
+@media(max-width:1000px){.ft{grid-template-columns:1fr 1fr}}
+.ft img{height:56px;width:auto}
+.ft h4{margin:0 0 12px;font-size:15px;color:var(--sky);font-weight:500}
+.ft p{margin:0;font-size:15px}
+.ft .big{font:800 28px Montserrat;color:#fff}
+.ft nav{display:grid;gap:6px;font-size:15px}
+.ft nav a{opacity:.85}.ft nav a:hover{opacity:1}
+.copy{border-top:1px solid #1f3a55;margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--sky)}
+@media(max-width:600px){.ft{grid-template-columns:1fr}}
+
+/* floating */
+.float{position:fixed;inset-inline-end:18px;bottom:18px;display:grid;gap:10px;z-index:60}
+.float a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.float .wa{background:#25D366}.float .tel{background:var(--navy);box-shadow:0 8px 22px rgba(0,0,0,.25),inset 0 0 0 1px var(--sky)}
+
+/* modal */
+dialog{border:0;border-radius:24px;padding:0;width:min(980px,94vw);max-height:92vh;color:var(--ink)}
+dialog::backdrop{background:rgba(7,25,50,.7)}
+.mhd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid #E1EAF2;position:sticky;top:0;background:#fff;z-index:1}
+.mhd h3{color:var(--navy);font-size:20px}
+.x{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);font-size:22px;cursor:pointer}
+.tabs{display:flex;gap:8px;padding:14px 22px 0;flex-wrap:wrap}
+.tabs button{font:500 15px Alexandria;border:1px solid #D5E3EE;background:#fff;border-radius:99px;padding:8px 18px;cursor:pointer;min-height:40px}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--ice);border-color:var(--navy)}
+.view{padding:16px 22px;display:grid;place-items:center}
+.view img{max-height:58vh;width:auto;border-radius:14px;object-fit:contain}
+.view.dark{background:#1D3365;margin:16px 22px;border-radius:16px}
+.mft{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:16px 22px 22px;border-top:1px solid #E1EAF2}
+.mft .sp{display:flex;gap:26px;flex-wrap:wrap}.mft small{display:block;color:var(--mute);font-size:13px}.mft b{font-size:18px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="أوتاد — الرئيسية"><img src="logo.png" alt="Awtad Real Estate Development"></a>
+    <nav class="main" id="nav">
+      <a href="#top">الرئيسية</a>
+      <a href="#about">عن أوتاد</a>
+      <a href="#projects">المشروعات</a>
+      <a href="#a1mall">A1 Mall</a>
+      <a href="#specs">مواصفات التسليم</a>
+      <a href="#units">الوحدات المتاحة</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <div class="hd-end">
+      <a class="pill" href="tel:+201055957001"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="t num">010 5595 7001</span></a>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img src="a207.jpg" alt="واجهة عمارة أوتاد A207 — بيت الوطن">
+  <div class="wrap">
+    <div class="giant" aria-hidden="true">أوتاد</div>
+    <h1>نبني قيمة.. ونبني لنبقى.</h1>
+    <p>أوتاد للتطوير العقاري — عمارات سكنية في بيت الوطن بالتجمع الخامس، بتصميم راقٍ وتنفيذ تتابعه بنفسك مرحلة بمرحلة.</p>
+    <div class="cta">
+      <a class="btn btn-ice" href="#units">اكتشف الوحدات المتاحة</a>
+      <a class="btn btn-line" href="#contact">احجز مكالمة</a>
+    </div>
+    <div class="tag">#نبني_لنبقي</div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap grid">
+    <div class="stat"><b class="num">2014</b><span>بداية رحلتنا في القاهرة الجديدة</span></div>
+    <div class="stat"><b class="num">+7</b><span>مشروعات سكنية وتجارية وطبية</span></div>
+    <div class="stat"><b class="num">25–30<small>%</small></b><span>توفير عن سعر السوق بنظام التكلفة</span></div>
+    <div class="stat"><b class="num">30,000<small>ج</small></b><span>قسط شهري يبدأ من</span></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <span class="kicker">عن أوتاد</span>
+      <h2>تميّز في كل تفصيلة</h2>
+      <p>أوتاد للتطوير العقاري من الشركات الرائدة في التطوير العقاري بالقاهرة الجديدة. بدأت نشاطها سنة 2014 بمجموعة من المشروعات السكنية والتجارية في أميز مواقع التجمع الخامس: الأندلس، جاردينيا هايتس، بيت الوطن، والمستثمرين الجنوبية.</p>
+      <p>بنطوّر باستمرار عشان نقدّم اختيارات سكنية وتجارية وإدارية وطبية بمستوى راقٍ، تلبي احتياجات عملائنا وتضمن لهم الراحة والرفاهية — وبننشر تحديثات موقع العمل أول بأول عشان تشوف مشروعك وهو بيكبر.</p>
+      <a class="btn btn-navy" href="#contact" style="margin-top:26px">تعرّف علينا أكتر</a>
+    </div>
+    <div class="values reveal" aria-label="قيم أوتاد">
+      <div class="row"><span class="v f">الجودة</span><span class="v">الشفافية</span><span class="v">الالتزام</span><span class="v f">الثقة</span><span class="v">الجودة</span><span class="v">الشفافية</span><span class="v">الالتزام</span><span class="v">الثقة</span></div>
+      <div class="row r2"><span class="v">الدقة</span><span class="v f">الاستدامة</span><span class="v">الموثوقية</span><span class="v">التميّز</span><span class="v">الدقة</span><span class="v">الاستدامة</span><span class="v f">الموثوقية</span><span class="v">التميّز</span></div>
+      <div class="row"><span class="v">الابتكار</span><span class="v">النزاهة</span><span class="v f">الإتقان</span><span class="v">الأمان</span><span class="v">الابتكار</span><span class="v">النزاهة</span><span class="v">الإتقان</span><span class="v">الأمان</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:clamp(56px,7vw,104px)">
+  <div class="vmo">
+    <div class="vcard reveal"><h3>رؤيتنا</h3><p>أن نكون الشركة الأولى في تحقيق تقارب كامل مع العملاء، بتوفير كل متطلباتهم ورغباتهم — فهدفنا رضا عملائنا قبل أي ربح.</p></div>
+    <div class="vcard reveal"><h3>رسالتنا</h3><p>أن نصبح شركة رائدة في المجال العقاري، نوفر جميع الوحدات التي تناسب كل العملاء من خلال رؤية واضحة ودراسة دقيقة لمتطلبات السوق المصري.</p></div>
+    <div class="vcard reveal"><h3>أهدافنا</h3><p>الابتكار والإبداع، الصدق والنزاهة، العمل الجماعي، والاحترام المتبادل مع العملاء — مع روح المبادرة والتجديد المستمر.</p></div>
+  </div>
+</section>
+
+<section class="band adv">
+  <div class="wrap advg">
+    <div class="reveal">
+      <span class="kicker kd">ليه أوتاد؟</span>
+      <h2 style="color:#fff">مميزات التعاقد مع أوتاد</h2>
+      <p class="lead" style="color:var(--sky)">التزامات واضحة من أول يوم لحد ما تستلم وحدتك وبعدها.</p>
+    </div>
+    <ul class="checks reveal">
+      <li>الالتزام بالتسليم في الموعد</li>
+      <li>التعاقد مع الشركة مباشرة</li>
+      <li>أعلى عائد على الاستثمار</li>
+      <li>أنظمة سداد متعددة تناسب كل العملاء</li>
+      <li>تصميمات معمارية راقية وواجهات مميزة</li>
+      <li>اختيارات متعددة في أحياء القاهرة الجديدة</li>
+      <li>مشروعات بدون أي مخالفات</li>
+      <li>إدارة خاصة لخدمة العملاء وما بعد البيع</li>
+      <li>الشركة هي المالكة والمنفذة لكل مشروعاتها</li>
+      <li>أحدث أساليب البناء وأعلى مستويات الجودة</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap chair reveal">
+    <div class="cph"><img src="chairman.jpg" alt="م. أحمد سمير ذكي — رئيس مجلس إدارة أوتاد" loading="lazy"></div>
+    <div>
+      <span class="kicker">القيادة</span>
+      <h2>م. أحمد سمير ذكي</h2>
+      <p class="lead" style="margin-bottom:18px">رئيس مجلس إدارة شركة أوتاد للتطوير العقاري</p>
+      <ul class="creds">
+        <li>عضو جمعية مطوري القاهرة الجديدة والعاصمة الإدارية</li>
+        <li>حاصل على ماجستير إدارة الأعمال من الكلية الملكية البريطانية RB College</li>
+        <li>عضو في غرفة التطوير العقاري</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-hd reveal">
+      <div><h2>اكتشف مشروعات أوتاد في التجمع الخامس</h2><p class="lead">مواقع مختارة بعناية، وقيمة نبنيها لتدوم.</p></div>
+    </div>
+    <div class="ptabs" role="tablist" id="ptabs"><button role="tab" aria-selected="true" data-k="res">مشروعات سكنية</button><button role="tab" aria-selected="false" data-k="com">تجارية وإدارية وطبية</button></div>
+    <div class="projects" id="projGrid"></div>
+  </div>
+</section>
+
+<section class="band progress" id="progress">
+  <div class="wrap">
+    <div class="sec-hd reveal">
+      <div><span class="kicker">من أرض الواقع</span><h2>تابع مراحل الإنشاء</h2><p class="lead">آخر تطورات العمل في مواقعنا — تحديث أكتوبر 2026.</p></div>
+    </div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<section class="band a1" id="a1mall">
+  <div class="wrap">
+    <div class="a1hero reveal">
+      <img src="a1mall-hero.jpg" alt="A1 Mall — أوتاد">
+      <div class="a1cap"><span class="kicker kd">مشروعنا الحالي</span><h2>A1 Mall</h2><p>وحدات تجارية وإدارية وطبية على محور محمد نجيب — أول مول في المنطقة.</p><a class="btn btn-ice" href="https://wa.me/201055957001?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20A1%20Mall" target="_blank" rel="noopener">استفسر عن A1 Mall</a></div>
+    </div>
+    <div class="a1grid">
+      <div class="reveal">
+        <h3 class="a1h">الموقع المتميز — على محور محمد نجيب</h3>
+        <div class="mins">
+          <div><b class="num">1</b><span>دقيقة من محور جمال عبد الناصر</span></div>
+          <div><b class="num">3</b><span>دقائق من شارع التسعين</span></div>
+          <div><b class="num">7</b><span>دقائق من طريق السويس</span></div>
+          <div><b class="num">10</b><span>دقائق من الطريق الدائري</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="a1h">ليه A1 Mall؟</h3>
+        <ul class="feat">
+          <li><b>كثافة سكانية عالية</b>أكثر من <span class="num">50,000</span> أسرة في المحيط السكني للمول.</li>
+          <li><b>سهولة الوصول</b>قريب من كل المحاور والطرق الرئيسية في القاهرة الجديدة.</li>
+          <li><b>سرعة الإنشاءات</b>في مشروعاتنا السابقة سلّمنا قبل الموعد.</li>
+          <li><b>سرعة التشغيل</b>أول مول في المنطقة، مع ترافيك عالي ومنافسة قليلة.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="utypes">
+      <figure class="reveal"><img src="int-retail.jpg" alt="وحدات تجارية" loading="lazy"><figcaption>وحدات تجارية</figcaption></figure>
+      <figure class="reveal"><img src="int-office.jpg" alt="وحدات إدارية" loading="lazy"><figcaption>وحدات إدارية</figcaption></figure>
+      <figure class="reveal"><img src="int-medical.jpg" alt="وحدات طبية" loading="lazy"><figcaption>وحدات طبية</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="specs">
+  <div class="wrap">
+    <div class="sec-hd reveal"><div><span class="kicker">التسليم</span><h2>مواصفات التسليم</h2><p class="lead">خدمات وتجهيزات بنسلمها مع مشروعاتنا التجارية.</p></div></div>
+    <div class="specg" id="specg"></div>
+  </div>
+</section>
+
+<section class="band" id="units">
+  <div class="wrap">
+    <div class="sec-hd reveal">
+      <div><span class="kicker">بيت الوطن · الحي الثاني</span><h2>الوحدات المتاحة</h2><p class="lead">اضغط على أي وحدة تشوف الواجهة والمسقط الأفقي والموقع على الخريطة.</p></div>
+    </div>
+    <div class="units" id="unitGrid"></div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="offer">
+    <div>
+      <h2>نساعدك في اختيار وحدتك</h2>
+      <p>امتلك شقتك في بيت الوطن بنظام التكلفة، ووفّر من سعر السوق مع أقساط شهرية مريحة. فريقنا يساعدك تختار الوحدة اللي تناسبك.</p>
+      <a class="btn btn-ice" href="#contact">تواصل معنا الآن</a>
+    </div>
+    <div class="figs">
+      <div class="fig2"><small>توفير عن سعر السوق</small><b class="num">25–30<em>%</em></b></div>
+      <div class="fig2"><small>قسط شهري يبدأ من</small><b class="num">30,000<em>ج</em></b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <form id="form" novalidate>
+        <h3>اطلب اتصالاً من فريقنا</h3>
+        <p class="sub">اترك بياناتك وسيتواصل معك فريقنا في أقرب وقت.</p>
+        <label>الاسم الكامل<input id="f-name" autocomplete="name" placeholder="اكتب اسمك بالكامل"></label>
+        <label>رقم الهاتف<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"></label>
+        <label>البريد الإلكتروني (اختياري)<input id="f-mail" type="email" autocomplete="email" placeholder="name@email.com" dir="ltr" style="text-align:right"></label>
+        <label>الوحدة المطلوبة<select id="f-unit"><option value="">اختر الوحدة</option></select></label>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn btn-navy" type="submit">إرسال الاستفسار</button>
+        <div class="done" id="done">
+          <b style="color:var(--navy)">تمام! كمّل الإرسال على واتساب</b>
+          <p class="note-s">جهزنالك الرسالة — اضغط على الزرار وابعتها لفريق المبيعات.</p>
+          <a class="btn btn-navy" id="waLink" href="#" target="_blank" rel="noopener" style="margin-top:10px">فتح واتساب</a>
+          <p class="note-s">أو اتصل بينا مباشرة: <span class="num">010 5595 7001</span></p>
+        </div>
+      </form>
+      <div class="mapbox">
+        <img src="map-a207.jpg" alt="خريطة الحي الثاني — بيت الوطن، بين محور النوادي والتسعين الشمالي">
+        <div class="cap"><b>بيت الوطن · الحي الثاني</b><br>التجمع الخامس — بين محور النوادي والتسعين الشمالي</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <img src="logo.png" alt="أوتاد للتطوير العقاري">
+        <p style="margin-top:16px;color:var(--sky)">#نبني_لنبقي</p>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <a href="tel:+201055957001" class="big num">010 5595 7001</a>
+        <p style="margin-top:8px"><a href="https://wa.me/201055957001" target="_blank" rel="noopener">واتساب ←</a></p>
+      </div>
+      <div>
+        <h4>زورونا</h4>
+        <p>214 محمد نجيب، الحي الأول، القاهرة الجديدة</p>
+        <p style="color:var(--sky);font-size:14px;margin-top:6px">الأحد – الخميس · 9 ص – 5 م</p>
+        <a class="btn btn-line" style="margin-top:14px;min-height:42px" href="https://www.google.com/maps/search/?api=1&query=Awtad+Development+Real+Estate+214+Mohamed+Naguib+New+Cairo" target="_blank" rel="noopener">عرض على الخريطة</a>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <nav><a href="#about">عن أوتاد</a><a href="#projects">المشروعات</a><a href="#a1mall">A1 Mall</a><a href="#progress">مراحل الإنشاء</a><a href="#specs">مواصفات التسليم</a><a href="#units">الوحدات المتاحة</a></nav>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 أوتاد للتطوير العقاري. جميع الحقوق محفوظة.</span><span>بيت الوطن · الأندلس · جاردينيا هايتس · المستثمرين الجنوبية · A1 Mall</span></div>
+  </div>
+</footer>
+
+<div class="float">
+  <a class="tel" href="tel:+201055957001" aria-label="اتصل بنا"><svg width="22" height="22" viewBox="0 0 24 24" fill="#E7F2F8"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+  <a class="wa" href="https://wa.me/201055957001?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%88%D8%AD%D8%AF%D8%A7%D8%AA%20%D8%A3%D9%88%D8%AA%D8%A7%D8%AF" target="_blank" rel="noopener" aria-label="واتساب"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.3-.3-.4-.5-.5z"/></svg></a>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="mhd"><h3 id="dlgT"></h3><button class="x" id="dlgX" aria-label="إغلاق">×</button></div>
+  <div class="tabs" id="dlgTabs" role="tablist"></div>
+  <div class="view" id="dlgView"></div>
+  <div class="mft"><div class="sp" id="dlgSpecs"></div><a class="btn btn-navy" id="dlgWa" target="_blank" rel="noopener">استفسر على واتساب</a></div>
+</dialog>
+
+<script>
+{
+const WA='201055957001';
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const projects={res:[
+  {name:'بيت الوطن',meta:'الحي الثاني · التجمع الخامس',img:'a207.jpg',badge:'وحدات متاحة',href:'#units'},
+  {name:'الأندلس',meta:'التجمع الخامس · الأندلس 22 تحت الإنشاء',img:'andalus22.jpg',badge:'تحت الإنشاء',href:'#progress'},
+  {name:'جاردينيا هايتس',meta:'التجمع الخامس',badge:'سكني',href:'#contact'},
+  {name:'المستثمرين الجنوبية',meta:'التجمع الخامس',badge:'سكني',href:'#contact'}
+],com:[
+  {name:'A1 Mall',meta:'محور محمد نجيب · مشروعنا الحالي',img:'a1mall-front.jpg',badge:'مشروعنا الحالي',href:'#a1mall'},
+  {name:'Trio Mall',meta:'تجاري',img:'triomall.jpg',badge:'تجاري',href:'#contact'},
+  {name:'Medical 8',meta:'طبي · على أرض الواقع',img:'medical8-real.jpg',badge:'طبي',href:'#contact'}
+]};
+const specs=[
+ ['كاميرات مراقبة','<path d="M3 8l13-4 2 6-13 4z"/><path d="M8 13l1 4H4M18 8l3 1"/>'],
+ ['أمن وحراسة','<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'],
+ ['مصاعد إلكترونية','<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M8.5 9l1.5-2 1.5 2M12.5 15l1.5 2 1.5-2"/>'],
+ ['واي فاي','<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>'],
+ ['نظام إنذار حريق','<path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 1-9z"/>'],
+ ['خدمات النظافة الدورية','<path d="M14 3l-4 9M6 12h10l2 9H4z"/><path d="M9 16v3M13 16v3"/>'],
+ ['لايت سيستم','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'],
+ ['واجهات زجاجية','<rect x="4" y="3" width="16" height="18"/><path d="M12 3v18M4 12h16M7 6l3 3"/>']
+];
+document.getElementById('specg').innerHTML=specs.map(s=>`<div class="spec reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${s[1]}</svg><span>${s[0]}</span></div>`).join('');
+const stages=['الحفر والأساسات','الهيكل الخرساني','المباني','التشطيبات','التسليم'];
+const sites=[
+  {name:'A106',meta:'الحي الثاني · بيت الوطن',at:1,note:'تم صب أعمدة البدروم والرامب والحائط الخرساني'},
+  {name:'الأندلس 22',meta:'التجمع الخامس',at:2,note:'جاري العمل في مباني الأسانسير'}
+];
+const units=[
+  {plot:'A207',area:'160',floor:'المتكرر',cover:'a207.jpg',views:[['الواجهة','a207.jpg'],['المسقط الأفقي','plan-a207-160.jpg'],['الموقع','map-a207.jpg',1]]},
+  {plot:'A207',area:'215',floor:'المتكرر',cover:'plan-a207-215.jpg',plan:true,views:[['المسقط الأفقي','plan-a207-215.jpg'],['الواجهة','a207.jpg'],['الموقع','map-a207.jpg',1]]},
+  {plot:'G50',area:'240',floor:'المتكرر',cover:'plan-g50.jpg',plan:true,views:[['المسقط الأفقي','plan-g50.jpg'],['الموقع','map-g50.jpg',1]]},
+  {plot:'E64',area:'188',floor:'أرضي + جاردن 90 م²',cover:'plan-e64.jpg',plan:true,views:[['المسقط الأفقي','plan-e64.jpg'],['الموقع','map-e64.jpg',1]]}
+];
+
+const pg=document.getElementById('projGrid');
+function renderP(k){
+  pg.innerHTML=projects[k].map(p=>`
+  <a class="pcard ${p.img?'':'noimg'}" href="${p.href}">${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy">`:'<svg class="tri" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M100 0V60H0z"/></svg>'}<span class="badge">${esc(p.badge)}</span>
+  <div class="in"><h3>${esc(p.name)}</h3><div class="meta">${esc(p.meta)}</div></div></a>`).join('');
+  pg.dataset.n=projects[k].length;
+}
+renderP('res');
+document.getElementById('ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-selected',x===b));renderP(b.dataset.k)});
+
+document.getElementById('track').innerHTML=sites.map(s=>`
+  <div class="trow reveal"><div><h3>${esc(s.name)}</h3><div class="meta">${esc(s.meta)}</div></div>
+  <div class="steps">${stages.map((st,i)=>`<div class="step ${i<s.at?'done':i===s.at?'now':''}"><i></i>${st}</div>`).join('')}</div>
+  <div class="note">${esc(s.note)}</div></div>`).join('');
+
+document.getElementById('unitGrid').innerHTML=units.map((u,i)=>`
+  <article class="ucard reveal">
+    <div class="ph ${u.plan?'plan':''}"><img src="${u.cover}" alt="وحدة ${esc(u.plot)}" loading="lazy"><span class="plot num">${esc(u.plot)}</span></div>
+    <div class="body">
+      <div><span class="ok">متاح</span><h3>شقة ${esc(u.area)} م² — قطعة ${esc(u.plot)}</h3><div class="loc">الحي الثاني · بيت الوطن · التجمع الخامس</div></div>
+      <div class="specs"><div><small>المساحة</small><b><span class="num">${esc(u.area)}</span> م²</b></div><div><small>الدور</small><b>${esc(u.floor).replace(/ (\d+) م²/,' <span style="white-space:nowrap">$1 م²</span>')}</b></div></div>
+      <div class="acts"><button class="btn btn-navy" data-u="${i}">التفاصيل</button><a class="btn btn-ice" href="${wa('مرحبًا، أنا مهتم بوحدة '+u.plot+' — بيت الوطن ('+u.area+' م²)')}" target="_blank" rel="noopener">واتساب</a></div>
+    </div>
+  </article>`).join('');
+
+const sel=document.getElementById('f-unit');
+units.forEach(u=>sel.insertAdjacentHTML('beforeend',`<option>${esc(u.plot)} — ${esc(u.area)} م² — ${esc(u.floor)}</option>`));
+sel.insertAdjacentHTML('beforeend','<option>أي وحدة في بيت الوطن</option><option>وحدة تجارية / إدارية / طبية — A1 Mall</option>');
+
+/* modal */
+const dlg=document.getElementById('dlg'),tabs=document.getElementById('dlgTabs'),view=document.getElementById('dlgView');
+function show(u,k){
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===k));
+  const v=u.views[k];view.className='view'+(v[2]?' dark':'');
+  view.innerHTML=`<img src="${v[1]}" alt="${esc(v[0])} — ${esc(u.plot)}">`;
+}
+document.getElementById('unitGrid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-u]');if(!b)return;
+  const u=units[+b.dataset.u];
+  document.getElementById('dlgT').textContent='قطعة '+u.plot+' — بيت الوطن';
+  tabs.innerHTML=u.views.map(v=>`<button role="tab">${esc(v[0])}</button>`).join('');
+  [...tabs.children].forEach((t,k)=>t.onclick=()=>show(u,k));
+  show(u,0);
+  document.getElementById('dlgSpecs').innerHTML=`<div><small>المساحة</small><b><span class="num">${esc(u.area)}</span> م²</b></div><div><small>الدور</small><b>${esc(u.floor)}</b></div><div><small>الحالة</small><b>متاح</b></div>`;
+  document.getElementById('dlgWa').href=wa('مرحبًا، أنا مهتم بوحدة '+u.plot+' — بيت الوطن ('+u.area+' م²)');
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+});
+document.getElementById('dlgX').onclick=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* form -> whatsapp */
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('f-name').value.trim(),p=document.getElementById('f-phone').value.trim(),m=document.getElementById('f-mail').value.trim(),u=sel.value;
+  const err=document.getElementById('err');
+  if(n.length<3){err.textContent='من فضلك اكتب اسمك بالكامل.';return}
+  if(!/^[0-9+\s]{10,15}$/.test(p)){err.textContent='من فضلك اكتب رقم موبايل صحيح.';return}
+  err.textContent='';
+  const msg=`مرحبًا أوتاد، أنا ${n}.\nرقمي: ${p}${m?'\nإيميلي: '+m:''}\nمهتم بـ: ${u||'وحدات بيت الوطن'}\nبرجاء التواصل معي.`;
+  document.getElementById('waLink').href=wa(msg);
+  document.getElementById('done').classList.add('show');
+});
+
+/* nav */
+const nav=document.getElementById('nav'),bg=document.getElementById('burger');
+bg.onclick=()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
